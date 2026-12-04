@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confianza | Proyecto de emociones</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="">
+<header>
+<h1>Las emociones, caracteristicas y sensaciones</h1>
+<p>Centro de Estudios Tecnologicos Industrial y de Servicios No. 54 | 5° A</p>
+</header>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="introduce.html">Introduccion</a>
+<a href="contenido1.html">Alegria</a>
+<a href="contenido2.html">Ansiedad</a>
+<a href="contenido3.html">Melancolia</a>
+<a href="contenido4.html">Confianza</a>
+<a href="conclusion.html">Conclusion</a>
+<a href="opinion.html">Opinion</a>
+<a href="formulario.html">Formulario</a>
+</nav>
+
+<main>
+
+<h2>La confianza</h2>
+<img class="imagen" src="img/confianza.jpg" alt="Representacion de la confianza">
+<p class="pie-imagen">Imagen sobre la confianza. Escribe aqui el sitio o autor de donde la obtuviste.</p>
+<p>La confianza es una emocion positiva relacionada con la seguridad y la creencia de que una persona, uno mismo o una situacion puede responder de cierta manera. Tambien permite relacionarnos con otras personas sin sentir una inquietud constante.</p>
+<div class="clear"></div>
+<h3>Formas de confianza</h3>
+<table>
+<tr><th>Forma</th><th>Descripcion</th><th>Ejemplo</th></tr>
+<tr><td>Confianza basica</td><td>Seguridad que se desarrolla desde las primeras relaciones.</td><td>Sentirse cuidado y protegido.</td></tr>
+<tr><td>Autoconfianza</td><td>Creer en las propias capacidades.</td><td>Animarse a realizar una actividad nueva.</td></tr>
+<tr><td>Confianza en otras personas</td><td>Creer que alguien actuara de manera responsable.</td><td>Contar con un amigo para cumplir un acuerdo.</td></tr>
+<tr><td>Confianza conductual</td><td>Relacionada con la conducta y las acciones de las personas.</td><td>Confiar en que alguien cumplira una tarea.</td></tr>
+</table>
+<h3>¿Por que es importante?</h3>
+<ul>
+<li>Ayuda a crear relaciones cercanas.</li>
+<li>Favorece el trabajo en equipo.</li>
+<li>Permite afrontar nuevos retos.</li>
+<li>Ayuda a reconocer nuestras capacidades.</li>
+</ul>
+<h3>Pasos para mejorar la confianza</h3>
+<ol>
+<li>Enfocarse en soluciones y cambios positivos.</li>
+<li>Prepararse cuando una situacion genera inseguridad.</li>
+<li>Hacer una lista de logros personales.</li>
+<li>Atreverse a realizar actividades nuevas poco a poco.</li>
+<li>Participar en actividades colaborativas.</li>
+</ol>
+<h3>Video de apoyo: confianza</h3>
+<p>Reproduce el video directamente desde esta pagina.</p>
+<iframe
+    class="video-apoyo"
+    width="100%"
+    height="315"
+    src="https://www.youtube.com/embed/doR3s0bNB4o"
+    title="Video de Confianza"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+</iframe>
+
+<hr><h2>Formulario: Confianza</h2>
+<p>Contesta las tres preguntas de opcion multiple para comprobar lo que aprendiste sobre esta emocion.</p>
+<form id="quiz_contenido4">
+<div class="pregunta"><p>1. ¿Que significa tener autoconfianza?</p>
+<label class="opcion"><input type="radio" name="q1" value="0" required> Creer en las propias capacidades</label>
+<label class="opcion"><input type="radio" name="q1" value="1" required> Desconfiar de todas las personas</label>
+<label class="opcion"><input type="radio" name="q1" value="2" required> No intentar cosas nuevas</label>
+</div>
+<div class="pregunta"><p>2. ¿Que puede favorecer la confianza?</p>
+<label class="opcion"><input type="radio" name="q2" value="0" required> El aislamiento</label>
+<label class="opcion"><input type="radio" name="q2" value="1" required> El trabajo en equipo</label>
+<label class="opcion"><input type="radio" name="q2" value="2" required> La falta de comunicacion</label>
+</div>
+<div class="pregunta"><p>3. ¿Cual es una forma de fortalecer la confianza?</p>
+<label class="opcion"><input type="radio" name="q3" value="0" required> Nunca aceptar errores</label>
+<label class="opcion"><input type="radio" name="q3" value="1" required> Evitar aprender</label>
+<label class="opcion"><input type="radio" name="q3" value="2" required> Reconocer nuestros logros y prepararnos</label>
+</div>
+<button type="submit">Revisar respuestas</button>
+<div id="resultado_quiz_contenido4" class="resultado" style="display:none;" aria-live="polite"></div>
+</form>
+<script>
+document.getElementById("quiz_contenido4").addEventListener("submit", function(event) {
+event.preventDefault();
+var correctas = [0, 1, 2];
+var puntos = 0;
+for (var i = 1; i <= 3; i++) {
+var respuesta = document.querySelector("input[name=q" + i + "]:checked");
+if (respuesta && Number(respuesta.value) === correctas[i-1]) { puntos++; }
+}
+var resultado = document.getElementById("resultado_quiz_contenido4");
+resultado.style.display = "block";
+resultado.textContent = "Obtuviste " + puntos + " de 3 respuestas correctas." + (puntos === 3 ? " ¡Excelente trabajo!" : " Revisa el tema e intenta nuevamente.");
+});
+</script>
+</main>
+<footer>
+<p>Proyecto Web - Construye Aplicaciones Web - Equipo 1</p>
+<p>CETIS 54 | 5° A</p>
+</footer>
+</body>
+</html>

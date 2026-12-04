@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alegria | Proyecto de emociones</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="">
+<header>
+<h1>Las emociones, caracteristicas y sensaciones</h1>
+<p>Centro de Estudios Tecnologicos Industrial y de Servicios No. 54 | 5° A</p>
+</header>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="introduce.html">Introduccion</a>
+<a href="contenido1.html">Alegria</a>
+<a href="contenido2.html">Ansiedad</a>
+<a href="contenido3.html">Melancolia</a>
+<a href="contenido4.html">Confianza</a>
+<a href="conclusion.html">Conclusion</a>
+<a href="opinion.html">Opinion</a>
+<a href="formulario.html">Formulario</a>
+</nav>
+
+<main>
+
+<h2>La alegria</h2>
+<img class="imagen" src="img/alegria.jpg" alt="Representacion de la alegria">
+<p class="pie-imagen">Imagen sobre la alegria. Escribe aqui el sitio o autor de donde la obtuviste.</p>
+<p>La alegria es una emocion agradable que puede aparecer cuando vivimos una experiencia positiva, recibimos una buena noticia o conseguimos algo que deseabamos. Puede sentirse de distintas maneras: desde una tranquilidad agradable hasta una expresion intensa de entusiasmo.</p>
+<div class="clear"></div>
+<h3>Caracteristicas</h3>
+<ul>
+<li>Puede producir sensacion de bienestar y satisfaccion.</li>
+<li>Puede expresarse mediante sonrisas, risas y entusiasmo.</li>
+<li>Favorece la convivencia y la comunicacion con otras personas.</li>
+<li>Puede motivarnos a acercarnos a metas y actividades que nos gustan.</li>
+</ul>
+<h3>Funciones de la alegria</h3>
+<table>
+<tr><th>Funcion</th><th>¿Que aporta?</th></tr>
+<tr><td>Adaptativa</td><td>Favorece el acercamiento a experiencias agradables.</td></tr>
+<tr><td>Social</td><td>Comunica bienestar y facilita la convivencia.</td></tr>
+<tr><td>Motivacional</td><td>Puede impulsar a continuar actividades y alcanzar metas.</td></tr>
+<tr><td>Psicologica</td><td>Puede ayudar a regular el estres y afrontar dificultades.</td></tr>
+</table>
+<h3>¿Como podemos fomentarla?</h3>
+<ol>
+<li>Disfrutar las cosas pequenas y cotidianas.</li>
+<li>Compartir tiempo con personas importantes.</li>
+<li>Realizar actividades que nos interesen.</li>
+<li>Reconocer nuestros logros.</li>
+</ol>
+<div class="tarjeta"><strong>Para recordar:</strong> la alegria no es exactamente lo mismo que la felicidad. La alegria puede ser una emocion ante una situacion, mientras que la felicidad suele describirse como una satisfaccion mas duradera.</div>
+<iframe
+    class="video-apoyo"
+    width="100%"
+	<iframe
+    width="100%"
+    height="315"
+    src="https://www.youtube-nocookie.com/embed/zZiPjZawjE0"
+    title="Video de Ansiedad"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="origin"
+    allowfullscreen>
+</iframe>
+
+<hr><h2>Formulario: Alegria</h2>
+<p>Contesta las tres preguntas de opcion multiple para comprobar lo que aprendiste sobre esta emocion.</p>
+<form id="quiz_contenido1">
+<div class="pregunta"><p>1. ¿Con que se relaciona principalmente la alegria?</p>
+<label class="opcion"><input type="radio" name="q1" value="0" required> Experiencias positivas y agradables</label>
+<label class="opcion"><input type="radio" name="q1" value="1" required> Una amenaza futura</label>
+<label class="opcion"><input type="radio" name="q1" value="2" required> La desconfianza</label>
+</div>
+<div class="pregunta"><p>2. ¿Cual es una forma de expresar alegria?</p>
+<label class="opcion"><input type="radio" name="q2" value="0" required> Aislarse siempre</label>
+<label class="opcion"><input type="radio" name="q2" value="1" required> Sonreir o reir</label>
+<label class="opcion"><input type="radio" name="q2" value="2" required> Sentir temor constante</label>
+</div>
+<div class="pregunta"><p>3. ¿Que funcion puede cumplir la alegria?</p>
+<label class="opcion"><input type="radio" name="q3" value="0" required> Dificultar la convivencia</label>
+<label class="opcion"><input type="radio" name="q3" value="1" required> Evitar cualquier emocion</label>
+<label class="opcion"><input type="radio" name="q3" value="2" required> Favorecer la convivencia y la motivacion</label>
+</div>
+<button type="submit">Revisar respuestas</button>
+<div id="resultado_quiz_contenido1" class="resultado" style="display:none;" aria-live="polite"></div>
+</form>
+<script>
+document.getElementById("quiz_contenido1").addEventListener("submit", function(event) {
+event.preventDefault();
+var correctas = [0, 1, 2];
+var puntos = 0;
+for (var i = 1; i <= 3; i++) {
+var respuesta = document.querySelector("input[name=q" + i + "]:checked");
+if (respuesta && Number(respuesta.value) === correctas[i-1]) { puntos++; }
+}
+var resultado = document.getElementById("resultado_quiz_contenido1");
+resultado.style.display = "block";
+resultado.textContent = "Obtuviste " + puntos + " de 3 respuestas correctas." + (puntos === 3 ? " ¡Excelente trabajo!" : " Revisa el tema e intenta nuevamente.");
+});
+</script>
+</main>
+<footer>
+<p>Proyecto Web - Construye Aplicaciones Web - Equipo 1</p>
+<p>CETIS 54 | 5° A</p>
+</footer>
+</body>
+</html>
