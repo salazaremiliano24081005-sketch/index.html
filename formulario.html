@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de evaluación | Proyecto de emociones</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="">
+<header>
+<h1>Las emociones, características y sensaciones</h1>
+<p>Centro de Estudios Tecnológicos Industrial y de Servicios No. 54 | 5° A</p>
+</header>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="introduce.html">Introducción</a>
+<a href="contenido1.html">Alegría</a>
+<a href="contenido2.html">Ansiedad</a>
+<a href="contenido3.html">Melancolía</a>
+<a href="contenido4.html">Confianza</a>
+<a href="conclusion.html">Conclusión</a>
+<a href="opinion.html">Opinión</a>
+<a href="formulario.html">Formulario</a>
+</nav>
+
+<main>
+
+<h2>Evaluación de nuestro sitio web</h2>
+<p>Tu opinión nos ayuda a conocer qué tan clara y útil fue la información de esta página.</p>
+<form action="https://formsubmit.co/salazar.emiliano_24081005@cetis054.edu.mx" method="POST">
+<input type="hidden" name="_subject" value="Evaluación del proyecto web de emociones">
+<input type="hidden" name="_captcha" value="true">
+<label for="nombre">Nombre (opcional):</label>
+<input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre">
+<label for="correo">Correo (opcional):</label>
+<input type="email" id="correo" name="correo" placeholder="tunombre@ejemplo.com">
+<label for="calificacion">¿Qué te pareció nuestra página?</label>
+<select id="calificacion" name="calificacion" required>
+<option value="">Selecciona una opción</option>
+<option>Excelente</option>
+<option>Buena</option>
+<option>Regular</option>
+<option>Necesita mejorar</option>
+</select>
+<label>¿La información fue fácil de entender?</label>
+<input type="radio" name="informacion_clara" value="Sí" required> Sí
+<input type="radio" name="informacion_clara" value="Más o menos"> Más o menos
+<input type="radio" name="informacion_clara" value="No"> No
+<label for="tema">¿Qué tema te gustó más?</label>
+<select id="tema" name="tema_favorito">
+<option value="">Selecciona un tema</option>
+<option>Alegría</option>
+<option>Ansiedad</option>
+<option>Melancolía</option>
+<option>Confianza</option>
+</select>
+<label for="comentario">¿Qué mejorarías o qué comentario nos quieres dejar?</label>
+<textarea id="comentario" name="comentario" rows="5" placeholder="Escribe tu opinión..."></textarea>
+<button type="submit">Enviar evaluación</button>
+</form>
+
+</main>
+<footer>
+<p>Proyecto Web - Construye Aplicaciones Web - Equipo 1</p>
+<p>CETIS 54 | 5° A</p>
+</footer>
+</body>
+</html>

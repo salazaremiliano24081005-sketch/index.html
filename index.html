@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio | Proyecto de emociones</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="">
+<header>
+<h1>Las emociones, características y sensaciones</h1>
+<p>Centro de Estudios Tecnológicos Industrial y de Servicios No. 54 | 5° A</p>
+</header>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="introduce.html">Introducción</a>
+<a href="contenido1.html">Alegría</a>
+<a href="contenido2.html">Ansiedad</a>
+<a href="contenido3.html">Melancolía</a>
+<a href="contenido4.html">Confianza</a>
+<a href="conclusion.html">Conclusión</a>
+<a href="opinion.html">Opinión</a>
+<a href="formulario.html">Formulario</a>
+</nav>
+
+<main>
+
+<div class="cinta"><span>Conocer nuestras emociones nos ayuda a comprendernos y relacionarnos mejor con los demás.</span></div>
+<h2>Bienvenidos a nuestro proyecto</h2>
+<img class="imagen" src="img/cetis54.jpg" alt="Plantel CETIS 54">
+<p>En este sitio web presentamos información sobre cuatro emociones: alegría, ansiedad, melancolía y confianza. Explicamos sus características, algunas formas en que se manifiestan y la importancia de reconocerlas en la vida diaria.</p>
+<p class="pie-imagen">Centro de Estudios Tecnológicos Industrial y de Servicios No. 54.</p>
+<div class="clear"></div>
+
+<img class="imagen" src="img/portada.jpg" alt="Ilustración de diferentes emociones">
+<p class="pie-imagen">Las emociones y su expresión en la vida cotidiana.</p>
+<div class="clear"></div>
+
+<div class="tarjeta">
+<h3>¿Qué encontrarás en esta página?</h3>
+<ul>
+<li>Información sobre cuatro emociones.</li>
+<li>Características y ejemplos de cada una.</li>
+<li>Tablas, imágenes y videos de apoyo.</li>
+<li>Consejos generales para reconocer y regular las emociones.</li>
+</ul>
+</div>
+<h2>Integrantes del equipo 1</h2>
+<ol class="integrantes">
+<li>Donovan Svein Jaramillo Leyva</li>
+<li>Emiliano Salazar Carmona</li>
+<li>Yael Abraham Téllez Montes</li>
+</ol>
+<h3>Blogs personales de los integrantes</h3>
+<ul>
+<li><a href="https://donovan-blog-personal-2026.blogspot.com/?m=1" target="_blank" rel="noopener">Blog de Donovan Jaramillo</a></li>
+<li><a href="https://emilianosalazar5ap.blogspot.com/?m=1" target="_blank" rel="noopener">Blog de Emiliano Salazar</a></li>
+<li><a href="https://yaelprogramacion5ap.blogspot.com/?m=1" target="_blank" rel="noopener">Blog de Yael Téllez</a></li>
+</ul>
+
+<h2>Audio</h2>
+<div class="tarjeta" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+  <button type="button" id="btnPlayPause" style="margin-top: 0;">▶ Reproducir audio</button>
+  <button type="button" id="btnStop" style="margin-top: 0; background: #422b4d;">■ Detener</button>
+  <span id="estadoAudio" style="font-weight: bold; color: #422b4d;">Cargando audio...</span>
+</div>
+<audio id="reproductorAudio" preload="auto">
+  <source src="audio/ambiente.mp3" type="audio/mpeg">
+  <source src="audio/ambiente.mp3.mp3" type="audio/mpeg">
+  <source src="audio/ambiente.m4a" type="audio/mp4">
+  <source src="audio/ambiente.mp3.m4a" type="audio/mp4">
+  <source src="audio/ambiente.wav" type="audio/wav">
+  <source src="audio/ambiente.ogg" type="audio/ogg">
+  <source src="audio/ambiente.mp4" type="audio/mp4">
+</audio>
+
+<script>
+(function() {
+  var audio = document.getElementById("reproductorAudio");
+  var btnPlay = document.getElementById("btnPlayPause");
+  var btnStop = document.getElementById("btnStop");
+  var estado = document.getElementById("estadoAudio");
+
+  audio.addEventListener("loadedmetadata", function() {
+    var mins = Math.floor(audio.duration / 60);
+    var segs = Math.floor(audio.duration % 60);
+    if (segs < 10) segs = "0" + segs;
+    estado.textContent = "Listo para reproducir (" + mins + ":" + segs + ")";
+  });
+
+  audio.addEventListener("error", function() {
+    estado.textContent = "No se encontró el archivo dentro de la carpeta audio/ (revisa su nombre o formato).";
+  }, true);
+
+  btnPlay.addEventListener("click", function() {
+    if (audio.paused) {
+      audio.play().then(function() {
+        btnPlay.textContent = "❚❚ Pausar";
+        estado.textContent = "Reproduciendo...";
+      }).catch(function() {
+        estado.textContent = "No se pudo reproducir el archivo. Verifica que sea un MP3 válido en audio/";
+      });
+    } else {
+      audio.pause();
+      btnPlay.textContent = "▶ Reproducir audio";
+      estado.textContent = "Pausado";
+    }
+  });
+
+  btnStop.addEventListener("click", function() {
+    audio.pause();
+    audio.currentTime = 0;
+    btnPlay.textContent = "▶ Reproducir audio";
+    estado.textContent = "Detenido";
+  });
+
+  audio.addEventListener("ended", function() {
+    btnPlay.textContent = "▶ Reproducir audio";
+    estado.textContent = "Finalizado";
+  });
+})();
+</script>
+
+<p><a class="boton" href="introduce.html">Conocer el tema</a></p>
+
+</main>
+<footer>
+<p>Proyecto Web - Construye Aplicaciones Web - Equipo 1</p>
+<p>CETIS 54 | 5° A</p>
+</footer>
+</body>
+</html>
